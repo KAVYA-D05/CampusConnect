@@ -3,16 +3,23 @@ import express from "express";
 
 import {
   createApplication,
-  getApplications
+  getApplications,
+  updateApplication,
+  deleteApplication
 } from "../controllers/applicationController.js";
 
 const router = express.Router();
 
-// POST: Add new application
+// CREATE application
 router.post("/", createApplication);
 
-// GET: Get all applications
+// GET all applications
 router.get("/", getApplications);
 
-export default router;
+// UPDATE application
+router.put("/:id", updateApplication);
 
+// DELETE application
+router.delete("/:id", deleteApplication);
+
+export default router;
