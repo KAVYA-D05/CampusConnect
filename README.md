@@ -4,61 +4,71 @@
 
 CampusConnect is a MERN stack web application designed to help students manage and track their placement and internship applications in one place.
 
-Students can record company details, job roles, application dates, deadlines, salary information and application status.
+Students can record company details, job roles, locations, application dates, deadlines, salary information, and application statuses. The application provides a centralized platform to organize and monitor placement opportunities.
 
-## 2. Features
+## 2. Features and Functionality
 
 - Add new placement and internship applications.
 - View all saved applications.
 - Edit existing application details.
 - Delete applications.
-- Search by company name or job role.
-- Filter applications by status.
+- Search applications by company name or job role.
+- Filter applications based on status.
 - Track application dates and deadlines.
 - Store application information in MongoDB Atlas.
 - Validate required fields and salary values.
 - Display success and error messages.
+- Maintain application records using CRUD operations.
 
 ## 3. Technologies Used
 
-**Frontend**
-- React.js
-- JavaScript
-- HTML5
-- CSS3
-- Axios
-- Vite
+| Technology | Purpose |
+|---|---|
+| MongoDB Atlas | Database |
+| Express.js | Backend framework |
+| React.js | Frontend development |
+| Node.js | Backend runtime |
+| Mongoose | MongoDB object modelling |
+| Vite | Frontend development server |
+| JavaScript | Application logic |
+| CSS | User interface styling |
+| Git and GitHub | Version control |
 
-**Backend**
-- Node.js
-- Express.js
-- Mongoose
-- REST APIs
+## 4. Application Architecture
 
-**Database**
-- MongoDB Atlas
+The project follows a client-server architecture.
 
-**Development Tools**
-- Visual Studio Code
-- Code0 VS Code Extension
-- Git and GitHub
-- Postman
+### Frontend
+- Built using React.js.
+- Provides the application form and application listing.
+- Handles user interactions.
+- Communicates with backend APIs using an API service.
 
-## 4. Project Architecture
+### Backend
+- Built using Node.js and Express.js.
+- Provides REST API endpoints.
+- Handles create, read, update, and delete operations.
+- Validates application data.
+
+### Database
+- MongoDB Atlas stores application records.
+- Mongoose defines the application schema and manages database operations.
+
+### Project Structure
 
 ```text
 CampusConnect/
 │
 ├── client/
 │   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
 │   │   ├── services/
 │   │   │   └── api.js
 │   │   ├── App.jsx
 │   │   ├── App.css
+│   │   ├── index.css
 │   │   └── main.jsx
-│   └── package.json
+│   ├── package.json
+│   └── index.html
 │
 ├── server/
 │   ├── config/
@@ -70,6 +80,7 @@ CampusConnect/
 │   │   └── Application.js
 │   ├── routes/
 │   │   └── applicationRoutes.js
+│   ├── .env
 │   ├── server.js
 │   └── package.json
 │
@@ -77,149 +88,173 @@ CampusConnect/
 └── README.md
 ```
 
-## 5. Database Model
-
-| Field | Description |
-|---|---|
-| companyName | Company name |
-| role | Job role |
-| location | Job location |
-| salary | Salary or stipend |
-| jobType | Internship, Full-time or Part-time |
-| status | Applied, Shortlisted, Interview, Selected or Rejected |
-| applicationDate | Date of application |
-| deadline | Application deadline |
-| notes | Additional information |
-
-MongoDB timestamps are enabled to maintain creation and update dates.
-
-## 6. API Endpoints
-
-Base URL: `http://localhost:5000`
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/` | Check API status |
-| GET | `/api/applications` | Retrieve all applications |
-| POST | `/api/applications` | Create an application |
-| PUT | `/api/applications/:id` | Update an application |
-| DELETE | `/api/applications/:id` | Delete an application |
-
-## 7. Installation and Setup
+## 5. Setup and Installation
 
 ### Prerequisites
-- Node.js and npm
+
+Install the following:
+
+- Node.js
+- npm
 - MongoDB Atlas account
 - Git
 - Visual Studio Code
 
-### Step 1: Clone the repository
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/KAVYA-D05/CampusConnect.git
+```
+
+### Step 2: Open the Project
+
+```bash
 cd CampusConnect
 ```
 
-### Step 2: Install backend dependencies
+### Step 3: Install Backend Dependencies
 
 ```bash
 cd server
 npm install
 ```
 
-### Step 3: Configure environment variables
+### Step 4: Configure Environment Variables
 
-Create a `.env` file inside the server folder.
+Create a `.env` file inside the `server` folder.
 
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_atlas_connection_string
 ```
 
-Replace the placeholder with your MongoDB Atlas connection string. Never commit actual credentials to GitHub.
+Replace the MongoDB URI with your own MongoDB Atlas connection string.
 
-### Step 4: Start the backend
+Do not upload your `.env` file or database credentials to GitHub.
 
-```bash
-npm run dev
-```
-
-Backend URL: `http://localhost:5000`
-
-### Step 5: Install frontend dependencies
+### Step 5: Install Frontend Dependencies
 
 Open another terminal:
 
 ```bash
-cd client
+cd CampusConnect/client
 npm install
 ```
 
-### Step 6: Start the frontend
+## 6. How to Run the Application
+
+### Start the Backend
+
+From the server directory:
 
 ```bash
 npm run dev
 ```
 
-Open the local URL displayed by Vite, usually `http://localhost:5173`.
+The backend runs at:
+
+```text
+http://localhost:5000
+```
+
+### Start the Frontend
+
+From the client directory:
+
+```bash
+npm run dev
+```
+
+Open the Vite URL in your browser, usually:
+
+```text
+http://localhost:5173
+```
+
+The frontend communicates with the backend APIs to manage application records.
+
+## 7. API Endpoints
+
+Base URL:
+
+```text
+http://localhost:5000/api/applications
+```
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/applications` | Fetch all applications |
+| POST | `/api/applications` | Create a new application |
+| PUT | `/api/applications/:id` | Update an application |
+| DELETE | `/api/applications/:id` | Delete an application |
 
 ## 8. Testing and Validation
 
-The application workflows and backend APIs were tested using Postman and the browser.
+The application APIs were tested using Postman.
 
-| Test | Expected result |
-|---|---|
-| Retrieve applications | 200 OK |
-| Create application | 201 Created |
-| Submit invalid application data | 400 Bad Request |
-| Update application | 200 OK |
-| Delete application | 200 OK |
+The following operations were verified:
 
-Validation checks include required company name, required job role and non-negative salary.
+- Create application – 201 Created.
+- Fetch applications – 200 OK.
+- Update application – 200 OK.
+- Delete application – 200 OK.
+- Invalid application data – 400 Bad Request.
 
-## 9. Code0 AI Development Experience
+Validation includes required company name and role fields, non-negative salary values, and allowed job types and application statuses.
 
-The Code0 VS Code Extension was used as an AI development assistant during development.
+## 9. AI Development Experience – Code0
 
-### Activity 1: Project Understanding
-- Asked Code0 to analyze the CampusConnect repository.
-- Used its explanation to understand the frontend and backend structure.
-- Independently reviewed the project folders and source files.
+I used the Code0 VS Code extension during development to assist with understanding the project structure, developing functionality, and debugging.
 
-### Activity 2: Backend API Development
-- Used Code0 assistance to understand Express routes and controller implementation.
-- Reviewed application creation and retrieval APIs.
-- Verified API responses using Postman.
+Code0 helped me understand implementation approaches and review code. I independently checked the generated changes, ran the application, and tested the APIs using Postman.
 
-### Activity 3: Database Integration
-- Used Code0 to understand the Mongoose application model and MongoDB connection.
-- Independently checked schema fields and validation rules.
-- Verified that application records were stored and retrieved successfully.
+### Development Activities Using Code0
 
-### Activity 4: Frontend Development
-- Used Code0 assistance while developing the React application form and application listing interface.
-- Reviewed API integration using Axios.
-- Independently tested adding and displaying applications in the browser.
+1. **Project Understanding:** Used Code0 to understand the MERN project structure and the responsibilities of frontend, backend, and database components. I independently verified the folders and files in VS Code.
 
-### Activity 5: Debugging and Testing
-- Used Code0 to help identify implementation issues.
-- Tested update and delete endpoints using Postman.
-- Verified successful API responses and checked frontend behavior.
+2. **Backend API Development:** Used Code0 assistance while working on application controller logic and Express routes for CRUD operations. I verified the endpoints using Postman.
 
-### Independent Verification
+3. **Frontend Development:** Used Code0 assistance while developing and improving the React application interface and its application management functionality. I tested the form and application listing in the browser.
 
-AI assistance was used as a development aid. The implementation was reviewed and tested independently using Visual Studio Code, Postman, the browser and MongoDB Atlas.
+4. **API Integration:** Used Code0 assistance while connecting frontend functionality with backend API endpoints. I verified that application data was stored and retrieved from MongoDB.
 
-## 10. Known Limitations
+5. **Debugging and Validation:** Used Code0 assistance to investigate errors and improve validation and error handling. I independently tested successful and unsuccessful API requests using Postman.
 
-- The current application is designed as a student placement-tracking tool.
-- User authentication and individual student accounts are not currently included.
-- The application requires a running backend and MongoDB connection.
+### What I Independently Verified
 
-## 11. GitHub Repository
+- Backend server startup.
+- MongoDB Atlas connection.
+- API request and response status codes.
+- Application creation, retrieval, updating, and deletion.
+- Frontend and backend communication.
+- Git commits and GitHub updates.
+
+Code0 was used as a development assistant. I reviewed and tested the implementation to understand how each component works.
+
+## 10. GitHub Repository
 
 **Repository:** https://github.com/KAVYA-D05/CampusConnect
 
----
+The repository is public and contains the project source code and documentation.
 
-Developed as a MERN Stack Technical Assessment Project for Frigga Cloud Labs.
+## 11. Demonstration
+
+The application can be demonstrated locally by following the setup and run instructions above.
+
+Screenshots or a recorded demonstration can be added here when available.
+
+## 12. Future Enhancements
+
+- Student authentication and login.
+- Individual student dashboards.
+- Application statistics and visual analytics.
+- Email reminders for application deadlines.
+- Deployment to a cloud hosting platform.
+
+## 13. Author
+
+**Kavya D**
+
+B.Tech – Agricultural Engineering
+
+GitHub: https://github.com/KAVYA-D05
